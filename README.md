@@ -39,7 +39,7 @@ This is a public repository for storing charts related to quick deployment of Se
         --from-literal=REDIS_PASSWORD=''
     ```
 
-    where `JWT_PRIVATE_KEY` can get from `pwgen -s 40 1`
+    where `JWT_PRIVATE_KEY` can be generated with `pwgen -s 40 1`
 
 ## Install Seafile helm chart
 
@@ -53,7 +53,7 @@ This is a public repository for storing charts related to quick deployment of Se
 
 >[!TIP]
 >- Please go [here](https://github.com/haiwen/seafile-helm-chart/tree/main/repo) to view the list of `chartVersion`
->- It is not necessary to use the `my-values.yaml` we provided (i.e., you can create an empty `my-values.yaml` and add required field, as others have defined default values in our chart), because it destroys the flexibility of deploying with Helm, but it contains some formats of how Seafile Helm Chart reads these configurations, as well as all the environment variables and secret variables that can be read directly.
+>- It is not necessary to use the `my-values.yaml` we provided (i.e., you can create an empty `my-values.yaml` and add the required fields, as the others have defined default values in our chart), because it destroys the flexibility of deploying with Helm, but it contains some examples of how Seafile Helm Chart reads these configurations, as well as all the environment variables and secret variables that can be read directly.
 
 - To install the chart use the following:
 
@@ -67,7 +67,7 @@ This is a public repository for storing charts related to quick deployment of Se
 >- After the first-time startup, you can remove all initial variables (i.e., `INIT_*`) and set `initMode` to `false`.
 
 >[!NOTE]
->- For `pro` edition, you should modify the hostname of ***Memcached*** / ***Redis*** and search backends (SeaSearch / Elasticsearch) if enabled after first-time startup according to [here](https://manual.seafile.com/latest/setup/k8s_single_node/#start-seafile-server), then restart the instances by 
+>- For `pro` edition, you should modify the hostname of ***Memcached*** / ***Redis*** and search backends (SeaSearch / Elasticsearch) if enabled after first-time startup according to [here](https://manual.seafile.com/latest/setup/k8s_single_node/#start-seafile-server), then restart the instances by running:
 >   ```sh
 >   kubectl delete pod seafile -n seafile
 >   ```
@@ -84,7 +84,7 @@ By default, it will follow the latest Chart and the latest Seafile. If you want 
 helm upgrade --install seafile seafile/ce --namespace seafile --create-namespace --values my-values.yaml --version 1.0
 ```
 
-and rollback to old version by:
+and roll back to an old version by:
 
 ```sh
 helm rollback seafile -n seafile <revision>
